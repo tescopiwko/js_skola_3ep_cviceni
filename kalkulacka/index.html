@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="style.css">
+    
+<head>
+    <title>Kalkulacka</title>
+</head>
+<body>
+
+    <h1>Kalkulacka</h1>
+    <p>Toto je moje kalkulacka</p>
+
+    <div class="display_rectangle" id="display"></div>
+
+    <div class="container">
+        <button class="item">%</button>
+        <button onclick="smazatVse(this)">CE</button>
+        <button onclick="smazatPredchozi()">C</button>
+        <button>DEL</button>
+
+        <button onclick="prevracenaHodnota()">1/x</button>
+        <button onclick="mocnina()">x^2</button>
+        <button>sqrt(x)</button>
+        <button>/</button>
+
+        <button onclick="napsatCislo(this)">7</button>
+        <button onclick="napsatCislo(this)">8</button>
+        <button onclick="napsatCislo(this)">9</button>
+        <button>*</button>
+
+        <button onclick="napsatCislo(this)">4</button>
+        <button onclick="napsatCislo(this)">5</button>
+        <button onclick="napsatCislo(this)">6</button>
+        <button>-</button>
+
+        <button onclick="napsatCislo(this)">1</button>
+        <button onclick="napsatCislo(this)">2</button>
+        <button onclick="napsatCislo(this)">3</button>
+        <button onclick="plus()">+</button>
+
+        <button onclick="invertovatZnaminko()">+/-</button>
+        <button onclick="napsatCislo(this)">0</button>
+        <button>.</button>
+        <button>=</button>
+
+        <script>nulaVzakladu()</script>
+        <script src="script.js"></script>
+        
+    </div>
+
+
+</body>
+</html>
