@@ -6,7 +6,6 @@ function nulaVzakladu() {
     if (display.innerHTML == "") {
         display.innerHTML = "0";
     }
-
 }
 
 function napsatCislo(tlacitko) {
@@ -46,28 +45,39 @@ function smazatKompletVse() {
 
 
 /// JEDNODUCHE FUNKCE - PRACUJICI S JEDNIM CISLEM
-
-// 1/x 
-function prevracenaHodnota() {
-    display.innerHTML = display.innerHTML ** -1;
+function jednoduchaOperace(nazev_operace) {
+    let vysledek = 0;
+    switch (nazev_operace) {
+        case "obracena_hodnota":
+            vysledek = display.innerHTML ** -1;
+            break;
+        case "druha_mocnina":
+            vysledek = display.innerHTML * display.innerHTML;
+            break;
+        case "druha_odmocnina":
+            vysledek = display.innerHTML ** 0.5;
+            break;
+        case "invertovat_znaminko":
+            vysledek = display.innerHTML * -1;
+            break;
+        default:
+            return;
+    }
+    display.innerHTML = Number(vysledek.toFixed(8));
 }
 
-// x^2
-function mocnina() {
-    display.innerHTML = display.innerHTML * display.innerHTML;
-}
-
-// sqrt(x)
-function odmocnina() {
-    display.innerHTML = display.innerHTML ** 0.5;
+// destina carka
+function desetinnaCarka() {
+    for (let i = 0; i < display.innerHTML.length; i++) {
+        if (display.innerHTML[i] == ".") {
+            return;
+        }
+    }
+    display.innerHTML += ".";
 }
 
 
 /// SLOZITE FUNKCE - PRACUJI S PREDCHOZIM CISLEM
-
-// %
-
-//plus
 function slozitaOperace(znamenko) {
 
     aktualniOperator = znamenko;
@@ -77,54 +87,46 @@ function slozitaOperace(znamenko) {
 
 
 }
+// % 
+function procento() {
+    let prvniCislo = Number(predchoziCislo);
+    let aktualniCislo = Number(display.innerHTML);
+    let vysledek = 0;
+
+    if (aktualniOperator === '+' || aktualniOperator === '-') {
+        vysledek = prvniCislo * (aktualniCislo / 100);
+    } else if (aktualniOperator === '*' || aktualniOperator === '/') {
+        vysledek = aktualniCislo / 100;
+    }
+
+    display.innerHTML = Number(vysledek.toFixed(8));
+}
 
 
 /// ROVNA SE
 function rovnaSe() {
+    let prvniCislo = Number(predchoziCislo);
+    let druheCislo = Number(display.innerHTML);
+    let vysledek = 0;
     switch (aktualniOperator) {
         case '+':
-            display.innerHTML = Number(predchoziCislo) + Number(display.innerHTML);
+            vysledek = (prvniCislo + druheCislo);
             break;
 
         case '-':
-            display.innerHTML = Number(predchoziCislo) - Number(display.innerHTML);
+            vysledek = (prvniCislo - druheCislo);
             break;
 
         case '*':
-            display.innerHTML = Number(predchoziCislo) * Number(display.innerHTML);
+            vysledek = (prvniCislo * druheCislo);
             break;
         case '/':
-            display.innerHTML = Number(predchoziCislo) / Number(display.innerHTML);
+            vysledek = (prvniCislo / druheCislo);
             break;
-
-        case '%':
-            display.innerHTML = (Number(predchoziCislo) / 100) * Number(display.innerHTML);
-            break;
+        default:
+            return;
 
     }
+    display.innerHTML = Number(vysledek.toFixed(8));
     aktualniOperator = '';
 }
-
-
-
-
-
-function invertovatZnaminko() {
-    display.innerHTML = display.innerHTML * -1;
-}
-
-
-function plus() {
-   predchoziCislo = display.innerHTML;
-
-   nulaVzakladu();
-
-
-}
-
-
-
-
-
-
-

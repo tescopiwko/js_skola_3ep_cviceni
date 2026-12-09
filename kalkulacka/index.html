@@ -13,14 +13,14 @@
     <div class="display_rectangle" id="display"></div>
 
     <div class="container">
-        <button onclick="slozitaOperace('%')">%</button>
+        <button onclick="procento()">%</button>
         <button onclick="smazatVse()">CE</button>
         <button onclick="smazatKompletVse()">C</button>
         <button onclick="smazatPredchozi()">DEL</button>
 
-        <button onclick="prevracenaHodnota()">1/x</button>
-        <button onclick="mocnina()">x^2</button>
-        <button onclick="odmocnina()">sqrt(x)</button>
+        <button onclick="jednoduchaOperace('obracena_hodnota')">1/x</button>
+        <button onclick="jednoduchaOperace('druha_mocnina')">x^2</button>
+        <button onclick="jednoduchaOperace('druha_odmocnina')">sqrt(x)</button>
         <button onclick="slozitaOperace('/')">/</button>
 
         <button onclick="napsatCislo(this)">7</button>
@@ -38,9 +38,9 @@
         <button onclick="napsatCislo(this)">3</button>
         <button onclick="slozitaOperace('+')">+</button>
 
-        <button onclick="invertovatZnaminko()">+/-</button>
+        <button onclick="jednoduchaOperace('invertovat_znaminko')">+/-</button>
         <button onclick="napsatCislo(this)">0</button>
-        <button>.</button>
+        <button onclick="desetinnaCarka()">.</button>
         <button onclick="rovnaSe()">=</button>
 
         
